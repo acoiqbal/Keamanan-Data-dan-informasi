@@ -12,16 +12,16 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        // DB::table('users')->insert(
-        //     [
-        //         'nik' => '12345',
-        //         'name' => 'Admin Telkom',
-        //         'email' => 'admin@telkom.com',
-        //         'password' => 'admin123',
-        //         'created_at' => now(),
-        //         'updated_at' => now(),
-        //     ]
-        // );
+        DB::table('users')->insert(
+            [
+                'nik' => '12345',
+                'name' => 'Admin Telkom',
+                'email' => 'admin@telkom.com',
+                'password' => 'admin123',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]
+        );
 
     }
 }

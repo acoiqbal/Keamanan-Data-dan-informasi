@@ -7,7 +7,9 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware(['guest'])->group(function () {
     Route::get('/login', [AuthController::class, 'login'])->name('login');
-    Route::post('/cekData', [AuthController::class, 'cekData'])->name('cekData');
+    Route::post('/cekData', [AuthController::class, 'cekData'])
+    ->middleware('throttle:5,1')
+    ->name('cekData');
 });
 Route::middleware(['auth'])->group(function () {
     Route::get('/tiket', [FirebaseController::class, 'aksesNilai'])->name('tiket');

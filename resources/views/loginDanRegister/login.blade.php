@@ -21,6 +21,12 @@
                 method="POST">
                 @csrf
 
+                @if(session('errors') && session('errors')->has('throttle'))
+                <small style="color: red; width: 90%; margin-bottom: 5px; text-align:center;">
+                    Terlalu banyak percobaan login. Silakan coba lagi dalam 1 menit.
+                </small>
+                @endif
+
                 <input
                     style="box-sizing: border-box; padding-left:10px; margin:10px 10px 5px 10px; height: 40px; width: 90%; border: 2px solid rgb(112, 111, 111); border-radius: 5px;"
                     type="text" name="name" value="{{ old('name') }}" placeholder="Username">
